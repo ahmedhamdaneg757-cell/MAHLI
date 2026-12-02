@@ -1,0 +1,8 @@
+{
+  "name": "Remix  Mahaly تطبيق محلى ",
+  "description": "برنامج محلى لإدارة المخازن والمحلات والمبيعات والحسابات والخزينة والتقسيط",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

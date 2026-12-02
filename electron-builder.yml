@@ -1,0 +1,38 @@
+appId: com.sahl.erp.desktop
+productName: ابو عمر لإدارة الأعمال
+copyright: Copyright © Business ERP
+directories:
+  output: release
+files:
+  - electron/**/*
+  - dist/**/*
+  - dist-desktop/sahl-server.cjs
+  - package.json
+  - "!dist/assets/aistudio/**"
+extraResources:
+  - from: data/sahl-db.json
+    to: app-bundle/data/sahl-db.json
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: public/pwa-512x512.png
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: ابو عمر لإدارة الأعمال
+mac:
+  target:
+    - dmg
+  icon: public/pwa-512x512.png
+linux:
+  target:
+    - AppImage
+  icon: public/pwa-512x512.png
