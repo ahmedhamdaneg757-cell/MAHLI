@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--sahl-font-family, "Cairo", "Segoe UI", Tahoma, sans-serif);
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font-family: inherit;
+  }
+}
+
+@media screen {
+  html {
+    zoom: var(--sahl-app-zoom, 1);
+  }
+
+  html[data-sahl-bold="true"] body,
+  html[data-sahl-bold="true"] body :where(
+    p,
+    span,
+    div,
+    td,
+    th,
+    label,
+    a,
+    li,
+    input,
+    select,
+    textarea,
+    button,
+    h1,
+    h2,
+    h3,
+    h4
+  ):not(.sahl-ignore-bold) {
+    font-weight: 700 !important;
+  }
+
+  html[data-sahl-custom-color="true"] body {
+    color: var(--sahl-font-color);
+  }
+
+  html[data-sahl-custom-color="true"] body :where(
+    .text-slate-950,
+    .text-slate-900,
+    .text-slate-800,
+    .text-slate-700,
+    .text-slate-600,
+    .text-gray-900,
+    .text-gray-800,
+    .text-gray-700,
+    .text-black,
+    input:not(.text-white),
+    select:not(.text-white),
+    textarea:not(.text-white)
+  ):not(.text-white):not(.sahl-ignore-color) {
+    color: var(--sahl-font-color) !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-num {
+  font-family: "IBM Plex Mono", var(--sahl-font-family, "Cairo"), monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sahl subtle dark noise/grid surface for Start screen */
+.sahl-start-bg {
+  background-color: #202327;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.02) 25%, transparent 25%);
+  background-size: 18px 18px, 36px 36px;
+}
+
+.sahl-start-bg-light {
+  background-color: #eef2f6;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M12 16 L24 22 L12 28 Z' fill='%23cbd5e1' fill-opacity='0.26'/%3E%3Cpath d='M48 44 L36 50 L48 56 Z' fill='%23cbd5e1' fill-opacity='0.18'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+.sahl-start-bg-blue {
+  background-color: #0d233a;
+  background-image: radial-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 0);
+  background-size: 18px 18px;
+}
+
+.sahl-start-bg-purple {
+  background-color: #241634;
+  background-image: radial-gradient(rgba(192, 132, 252, 0.08) 1px, transparent 0);
+  background-size: 18px 18px;
+}
+
+/* Custom crisp desktop scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.sahl-print-copies-extra {
+  display: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .sahl-print-copies-extra {
+    display: block !important;
+  }
+  .sahl-print-page-break {
+    page-break-after: always;
+    break-after: page;
+  }
+
+  html,
+  body,
+  #root,
+  .sahl-app-shell,
+  .sahl-app-main,
+  [data-sahl-active-tab="true"] {
+    zoom: 1 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    display: block !important;
+    position: static !important;
+    background: #ffffff !important;
+  }
+
+  [data-sahl-active-tab="false"] {
+    display: none !important;
+  }
+
+  [data-sahl-active-tab="true"] .overflow-auto,
+  [data-sahl-active-tab="true"] .overflow-y-auto,
+  [data-sahl-active-tab="true"] .overflow-x-auto,
+  [data-sahl-active-tab="true"] .overflow-hidden {
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto !important;
+  }
+
+  /* When a print preview modal (.sahl-print-modal-root) is open, hide everything behind it */
+  body:has(.sahl-print-modal-root) [data-sahl-active-tab="true"] *:not(.sahl-print-modal-root):not(:has(.sahl-print-modal-root)):not(.sahl-print-modal-root *) {
+    display: none !important;
+  }
+
+  body:has(.sahl-print-modal-root) .sahl-print-modal-root {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  body:has(.sahl-print-modal-root) .sahl-print-modal-card {
+    max-width: none !important;
+    max-height: none !important;
+    width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    display: block !important;
+    background: #ffffff !important;
+  }
+
+  body:has(.sahl-print-modal-root) .sahl-print-modal-body {
+    padding: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+}

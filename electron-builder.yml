@@ -9,6 +9,7 @@ files:
   - dist-desktop/sahl-server.cjs
   - package.json
   - "!dist/assets/aistudio/**"
+  - "!node_modules/**/*"
 extraResources:
   - from: data/sahl-db.json
     to: app-bundle/data/sahl-db.json
@@ -17,11 +18,16 @@ win:
     - target: nsis
       arch:
         - x64
+        - ia32
     - target: portable
       arch:
         - x64
+        - ia32
   icon: public/pwa-512x512.png
+portable:
+  artifactName: Sahl-ERP-Portable-${version}-${arch}.${ext}
 nsis:
+  artifactName: Sahl-ERP-Setup-${version}-${arch}.${ext}
   oneClick: false
   perMachine: false
   allowToChangeInstallationDirectory: true

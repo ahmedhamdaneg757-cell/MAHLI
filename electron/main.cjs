@@ -1,6 +1,7 @@
 const { app, BrowserWindow, Menu, shell, dialog } = require('electron');
 const path = require('path');
 const fs = require('fs');
+const os = require('os');
 
 let mainWindow = null;
 let serverHandle = null;
@@ -13,6 +14,36 @@ function resolveAssetPath(...segments) {
     path.join(process.cwd(), ...segments),
   ];
   return candidates.find((p) => fs.existsSync(p)) || candidates[0];
+}
+
+
+// إعدادات التشغيل (تُحفظ في مجلد بيانات المستخدم/config.json)
+//   lan:  true  => يسمح لأجهزة الشبكة (موبايل/تابلت) بالدخول على البرنامج
+//         false => الجهاز نفسه فقط
+//   port: المنفذ الثابت المستخدم (لو مشغول يتم اختيار منفذ آخر تلقائيا)
+function readRuntimeConfig(userDataDir) {
+  const defaults = { lan: true, port: 43120 };
+  const file = path.join(userDataDir, 'config.json');
+  try {
+    if (fs.existsSync(file)) {
+      return { ...defaults, ...JSON.parse(fs.readFileSync(file, 'utf8')) };
+    }
+    fs.mkdirSync(userDataDir, { recursive: true });
+    fs.writeFileSync(file, JSON.stringify(defaults, null, 2), 'utf8');
+  } catch {
+    // استخدم الإعدادات الافتراضية
+  }
+  return defaults;
+}
+
+function getLanAddress() {
+  const nets = os.networkInterfaces();
+  for (const list of Object.values(nets)) {
+    for (const net of list || []) {
+      if (net.family === 'IPv4' && !net.internal) return net.address;
+    }
+  }
+  return null;
 }
 
 function seedUserDataIfNeeded(userDataDir) {
@@ -43,9 +74,10 @@ async function bootDesktopApp() {
   const bundleToLoad = fs.existsSync(serverBundlePath) ? serverBundlePath : altBundlePath;
 
   const { startDesktopServer } = require(bundleToLoad);
+  const runtimeConfig = readRuntimeConfig(userDataDir);
   serverHandle = await startDesktopServer({
-    port: 0,
-    host: '127.0.0.1',
+    port: Number(runtimeConfig.port) || 43120,
+    host: runtimeConfig.lan ? '0.0.0.0' : '127.0.0.1',
     distDir: process.env.SAHL_DIST_DIR,
     dataDir,
   });
@@ -71,6 +103,13 @@ async function bootDesktopApp() {
     // Keep default title
   }
 
+  // العنوان المحلي دائما 127.0.0.1 (0.0.0.0 لا يصلح للفتح من المتصفح)
+  const localUrl = `http://127.0.0.1:${serverHandle.port}`;
+  const lanIp = runtimeConfig.lan ? getLanAddress() : null;
+  if (lanIp) {
+    windowTitle = `${windowTitle}  —  عنوان الموبايل: http://${lanIp}:${serverHandle.port}`;
+  }
+
   Menu.setApplicationMenu(null);
 
   mainWindow = new BrowserWindow({
@@ -91,7 +130,7 @@ async function bootDesktopApp() {
   });
 
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-    if (url.startsWith(serverHandle.url)) {
+    if (url.startsWith(localUrl)) {
       return {
         action: 'allow',
         overrideBrowserWindowOptions: {
@@ -106,7 +145,7 @@ async function bootDesktopApp() {
     return { action: 'deny' };
   });
 
-  await mainWindow.loadURL(serverHandle.url);
+  await mainWindow.loadURL(localUrl);
 
   mainWindow.on('closed', () => {
     mainWindow = null;

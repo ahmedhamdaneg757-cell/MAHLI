@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="44" fill="#EA580C"/>
+  <path d="M8 170 H248 V204 A44 44 0 0 1 204 248 H52 A44 44 0 0 1 8 204 Z" fill="rgba(0,0,0,0.12)"/>
+  <g transform="translate(46 28) scale(2.55)">
+        <path d="M12 6H20L24 38L52 33" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="24" cy="43" r="5" fill="white"/>
+        <circle cx="24" cy="43" r="2" fill="#EA580C"/>
+        <g transform="rotate(-8 34 24)">
+          <rect x="26" y="13" width="11" height="11" rx="1" fill="white"/>
+          <path d="M29 18.5H34M31.5 16V21" stroke="#EA580C" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="38" y="13" width="11" height="11" rx="1" fill="white"/>
+          <path d="M41 18.5H46" stroke="#EA580C" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="26" y="25" width="11" height="11" rx="1" fill="white"/>
+          <path d="M29 30.5H34" stroke="#EA580C" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="31.5" cy="27.8" r="0.9" fill="#EA580C"/>
+          <circle cx="31.5" cy="33.2" r="0.9" fill="#EA580C"/>
+          <rect x="38" y="25" width="11" height="11" rx="1" fill="white"/>
+          <path d="M41.3 28.3L45.7 32.7M45.7 28.3L41.3 32.7" stroke="#EA580C" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
+      </g>
+  <text x="128" y="218" text-anchor="middle" fill="white" font-family="Cairo, Tahoma, Arial, sans-serif" font-size="34" font-weight="700">ابو عمر</text>
+</svg>

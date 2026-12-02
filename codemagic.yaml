@@ -1,0 +1,53 @@
+workflows:
+  windows-desktop:
+    name: Windows Installer (32 + 64 bit)
+    instance_type: windows_x2
+    max_build_duration: 60
+    environment:
+      node: 22.12.0   # لو Codemagic اشتكى من الإصدار غيّره لأي إصدار 22.x متاح
+      vars:
+        CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    scripts:
+      - name: Install dependencies
+        script: npm install --no-audit --no-fund
+      - name: Build web app + local server bundle
+        script: npm run build:desktop
+      - name: Build Windows installers (x64 + ia32)
+        script: npx electron-builder --win
+    artifacts:
+      - release/*.exe
+
+  android-flutter:
+    name: Android APK (Flutter)
+    instance_type: linux_x2
+    max_build_duration: 40
+    environment:
+      flutter: stable
+      java: 17
+    scripts:
+      - name: Generate Android project
+        script: |
+          set -e
+          flutter create --platforms=android --org com.sahl.erp --project-name sahl_mobile --no-pub android_build
+          cp mobile/pubspec.yaml android_build/pubspec.yaml
+          rm -rf android_build/lib && cp -r mobile/lib android_build/lib
+          mkdir -p android_build/assets && cp public/pwa-512x512.png android_build/assets/icon.png
+      - name: Patch AndroidManifest (internet + http on LAN + app name)
+        script: |
+          set -e
+          M=android_build/android/app/src/main/AndroidManifest.xml
+          sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application android:usesCleartextTraffic="true"|' "$M"
+          sed -i 's|android:label="[^"]*"|android:label="ابو عمر"|' "$M"
+      - name: Install packages + launcher icon
+        script: |
+          set -e
+          cd android_build
+          flutter pub get
+          dart run flutter_launcher_icons
+      - name: Build APK
+        script: |
+          set -e
+          cd android_build
+          flutter build apk --release
+    artifacts:
+      - android_build/build/app/outputs/flutter-apk/*.apk
