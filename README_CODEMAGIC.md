@@ -3,11 +3,10 @@
 ## الخطوات
 1. ارفع كل محتويات هذا المجلد على مستودع GitHub / GitLab / Bitbucket (ملف `codemagic.yaml` لازم يكون في الجذر).
 2. في Codemagic: Add application → اختار المستودع → اختار **codemagic.yaml** كطريقة الإعداد.
-3. شغّل الـ workflow المطلوب:
-   - **windows-desktop** → يطلع في Artifacts أربع ملفات داخل `release/`:
+3. **الأندرويد (Codemagic):** شغّل workflow اسمه `android-flutter` → يطلع `app-release.apk` (يعمل على الخطة المجانية، macOS).
+4. **ويندوز (GitHub Actions المجاني):** من تبويب Actions في المستودع اختار `Windows Installer` ثم Run workflow. الملفات تنزل من Artifacts:
      - `Sahl-ERP-Setup-<version>-x64.exe` و `Sahl-ERP-Setup-<version>-ia32.exe` (مثبّت)
      - `Sahl-ERP-Portable-<version>-x64.exe` و `Sahl-ERP-Portable-<version>-ia32.exe` (بدون تثبيت)
-   - **android-flutter** → يطلع `app-release.apk`.
 
 ## ازاي الموبايل يشتغل؟
 برنامج الكمبيوتر فيه خادم مدمج (يحفظ البيانات في ملف). تطبيق الأندرويد بيفتح نفس البرنامج من خلال الواي فاي:

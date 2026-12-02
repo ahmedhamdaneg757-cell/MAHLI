@@ -1,25 +1,7 @@
 workflows:
-  windows-desktop:
-    name: Windows Installer (32 + 64 bit)
-    instance_type: windows_x2
-    max_build_duration: 60
-    environment:
-      node: 22.12.0   # لو Codemagic اشتكى من الإصدار غيّره لأي إصدار 22.x متاح
-      vars:
-        CSC_IDENTITY_AUTO_DISCOVERY: "false"
-    scripts:
-      - name: Install dependencies
-        script: npm install --no-audit --no-fund
-      - name: Build web app + local server bundle
-        script: npm run build:desktop
-      - name: Build Windows installers (x64 + ia32)
-        script: npx electron-builder --win
-    artifacts:
-      - release/*.exe
-
   android-flutter:
     name: Android APK (Flutter)
-    instance_type: linux_x2
+    instance_type: mac_mini_m2
     max_build_duration: 40
     environment:
       flutter: stable
@@ -35,9 +17,14 @@ workflows:
       - name: Patch AndroidManifest (internet + http on LAN + app name)
         script: |
           set -e
-          M=android_build/android/app/src/main/AndroidManifest.xml
-          sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application android:usesCleartextTraffic="true"|' "$M"
-          sed -i 's|android:label="[^"]*"|android:label="ابو عمر"|' "$M"
+          python3 - <<'PY'
+          import re
+          p = 'android_build/android/app/src/main/AndroidManifest.xml'
+          s = open(p, encoding='utf-8').read()
+          s = s.replace('<application', '<uses-permission android:name="android.permission.INTERNET"/>\n    <application android:usesCleartextTraffic="true"', 1)
+          s = re.sub(r'android:label="[^"]*"', 'android:label="ابو عمر"', s, count=1)
+          open(p, 'w', encoding='utf-8').write(s)
+          PY
       - name: Install packages + launcher icon
         script: |
           set -e
